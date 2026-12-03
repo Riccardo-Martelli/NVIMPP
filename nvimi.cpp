@@ -440,6 +440,9 @@ int main(int argc, char **argv){
     cout << "\n";
     cout << "Total number of commands: " << file_names.size() <<"\n";
     cout << "Total number of unique commands: " << score.size() <<"\n";
+    cout << "\n";
+    cout << "Histogram of the command Fequency\n";
+    //TODO: The idea here is to use a function/class to draw a histogram
 
   // PRINTS HISTORY
   }else if ( history ){
