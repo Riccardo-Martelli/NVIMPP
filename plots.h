@@ -23,8 +23,16 @@
 #include <cstdlib>
 #include <cctype>
 
+/* so this probably should be a class*/
 
 
+class plot{
+  public:
+    void plotting();    
+  
+  private:
+    
+};
 
 
 

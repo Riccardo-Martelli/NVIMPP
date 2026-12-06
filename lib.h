@@ -24,6 +24,9 @@
 
 using namespace std; 
 
+//TODO: some libs are in common some arent order using the NOTE
+//weight stays in the files also the help functions
+
 //NOTE: nvimi functions
 struct Data{
   int duration_s;
@@ -42,5 +45,10 @@ int pickMenu(const vector<Data>& items);
 void read_data(string file, vector<string> &file_names);
 
 //NOTE: nvimpp functions
+
+string lower(string s);
+void read_editors_config(string home, string& editor);
+bool find_matches(const string& path, const vector<string>& query );
+string find_best(const string& file, const vector<string>& query);
 
 #endif
