@@ -6,11 +6,14 @@ CONFDIR ?= $(HOME)/.config/nvimpp
 
 all: nvimpp nvimi install db_install config
 
-nvimpp: nvimpp.cpp
-	g++ -std=c++17 -O2 nvimpp.cpp -o nvimpp
+lib.o: lib.cpp lib.h
+	g++ -std=c++17 -O2 -c lib.cpp -o lib.o
 
-nvimi: nvimi.cpp
-	g++ -std=c++17 -O2 nvimi.cpp -o nvimi
+nvimpp: nvimpp.cpp lib.o
+	g++ -std=c++17 -O2 nvimpp.cpp lib.o -o nvimpp
+
+nvimi: nvimi.cpp lib.o
+	g++ -std=c++17 -O2 nvimi.cpp lib.o -o nvimi
 
 install: nvimpp nvimi
 	install -Dm755 nvimpp $(PREFIX)/bin/nvimpp
@@ -34,8 +37,6 @@ uninstall:
 	rm -f $(PREFIX)/share/man/man1/nvimi.1
 
 clear:
-	rm -f nvimpp nvimi
+	rm -f nvimpp nvimi lib.o
 
 .PHONY: all clear install uninstall db_install config
-
-
